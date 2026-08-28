@@ -1,0 +1,15 @@
+body{
+height: 100%;
+  width: 100%;
+  background-color: black;
+  position: absolute;
+  overflow:hidden;
+}
+#main{
+
+    height:90%;
+    width:90%;
+background-color:red;
+
+
+}
