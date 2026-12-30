@@ -1,23 +1,16 @@
-#!/bin/env bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-#Create directory if it doesn't exist
-if [ ! -d "node_env" ]; then 
-  mkdir node_env           
+cd "$(dirname "$0")"
+
+if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+  echo "Node.js 22.12 or newer and npm are required." >&2
+  exit 1
 fi
 
-#Download the tarball if it hasn't been downloaded yet
-if [ ! -f "node-v24.20.0-linux-x64.tar.xz" ]; then
-  curl -O https://nodejs.org/dist/v24.20.0/node-v24.20.0-linux-x64.tar.xz
+if [ ! -d node_modules ]; then
+  npm ci
 fi
 
-#Extract the tarball
-tar -xf node-v24.20.0-linux-x64.tar.xz -C node_env --strip-components=1
-
-#Clean up the downloaded archive
-rm node-v24.20.0-linux-x64.tar.xz
-
-#Correct npm commands
-./node_env/bin/npm init -y
-./node_env/bin/npm i puppeteer
-./node_env/bin/npm install-scripts approve puppeteer
+npm start
 

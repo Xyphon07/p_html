@@ -1,0 +1,20 @@
+{
+  "name": "p-html",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local HTML-to-PDF utility powered by Puppeteer",
+  "main": "script/p_html.js",
+  "scripts": {
+    "start": "node script/p_html.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "puppeteer": "26.3.0"
+  },
+  "allowScripts": {
+    "puppeteer@26.3.0": true
+  }
+}
