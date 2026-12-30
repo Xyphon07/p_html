@@ -10,6 +10,12 @@ A local HTML-to-PDF converter. Paste HTML into the editor and download a PDF ren
 
 The launcher downloads Node.js 24.20.0 into the ignored `node_env/` directory on first run, installs the locked dependencies and Puppeteer's Chromium browser, then starts the app. It supports Linux x64/ARM64 and macOS x64/ARM64. Open the address printed in the terminal (by default, <http://127.0.0.1:3000>).
 
+If port 3000 is already in use, choose another local port with `P_HTML_PORT`:
+
+```bash
+P_HTML_PORT=8080 ./p_html_run.sh
+```
+
 You can override the bundled Node.js version with `NODE_VERSION`:
 
 ```bash
