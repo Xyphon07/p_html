@@ -2,29 +2,23 @@
 
 A local HTML-to-PDF converter. Paste HTML into the editor and download a PDF rendered by Chromium through Puppeteer.
 
-## Requirements
-
-- Node.js 22.12 or newer
-- npm
-
 ## Run
 
-```sh
+```bash
 ./p_html_run.sh
 ```
 
-The first run installs the locked dependencies and Puppeteer's Chromium browser. Then open the address printed in the terminal (by default, <http://127.0.0.1:3000>).
+The launcher downloads Node.js 24.20.0 into the ignored `node_env/` directory on first run, installs the locked dependencies and Puppeteer's Chromium browser, then starts the app. It supports Linux x64/ARM64 and macOS x64/ARM64. Open the address printed in the terminal (by default, <http://127.0.0.1:3000>).
 
-If npm reports that Puppeteer's install script was blocked, approve it and install its browser once:
+You can override the bundled Node.js version with `NODE_VERSION`:
 
-```sh
-npm install-scripts approve puppeteer
-npm rebuild puppeteer
+```bash
+NODE_VERSION=24.20.0 ./p_html_run.sh
 ```
 
-You can also start it manually:
+Alternatively, use a system Node.js 22.12 or newer:
 
-```sh
+```bash
 npm ci
 npm start
 ```
